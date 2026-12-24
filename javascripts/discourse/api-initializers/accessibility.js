@@ -1,7 +1,7 @@
 import { apiInitializer } from "discourse/lib/api";
 
-// Correct accessibility problems in Discourse's own markup that CSS can't fix.
-// Remove each one when Discourse fixes it.
+// Correct WCAG 2.2 A and AA failures in Discourse's own markup that CSS can't
+// fix. Only add what WCAG requires, and remove each one when Discourse fixes it.
 function fixMarkup() {
   // Avatars that open nothing, because profiles are hidden from visitors, are
   // still tab stops and have a label that isn't allowed without a role.
@@ -17,11 +17,6 @@ function fixMarkup() {
   document
     .querySelectorAll(".fps-result .author > a:not([aria-label])")
     .forEach((link) => link.setAttribute("aria-label", "Author's profile"));
-
-  // The banner role is only for the site header, not for ads.
-  document
-    .querySelectorAll(".c-ad[role='banner']")
-    .forEach((ad) => ad.removeAttribute("role"));
 
   // Open header menus get an empty aria-expanded, so they aren't announced.
   document
@@ -49,20 +44,6 @@ function fixMarkup() {
     });
 }
 
-function closeMenuOnEscape(event) {
-  const button = document.getElementById("toggle-hamburger-menu");
-
-  if (
-    event.key === "Escape" &&
-    !event.defaultPrevented &&
-    button?.getAttribute("aria-expanded") === "true" &&
-    document.querySelector(".hamburger-panel")
-  ) {
-    button.click();
-    button.focus();
-  }
-}
-
 export default apiInitializer(() => {
   let scheduled = false;
 
@@ -77,5 +58,4 @@ export default apiInitializer(() => {
   }).observe(document.body, { childList: true, subtree: true });
 
   fixMarkup();
-  document.addEventListener("keydown", closeMenuOnEscape);
 });
