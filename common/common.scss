@@ -150,12 +150,56 @@ body {
 }
 
 /** Keyboard focus: always visible, blue on light and white on dark **/
-a:focus-visible,
-.btn:focus-visible,
-.c-btn:focus-visible,
-.nav-pills > li > a:focus-visible {
-    outline: 2px solid var(--surety-focus-color, var(--surety-blue));
+// !important because Discourse removes the outline on many of its own controls
+:is(a, button, summary, .btn, [tabindex='0']):focus-visible {
+    outline: 2px solid var(--surety-focus-color, var(--surety-blue)) !important;
     outline-offset: 2px;
+}
+
+/** Links in text outside posts are underlined too, so color isn't the only cue **/
+.about__contact-info a,
+.category-description a,
+.more-topics__browse-more a,
+.body-page p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/** Small links: at least 24px tall to tap **/
+:is(.badge-category__wrapper, .discourse-tag.simple):not(.d-header *),
+.latest-topic-list-item .topic-stats a {
+    position: relative; // above the topic title's padding, which overlaps them
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 24px;
+    min-height: 24px;
+}
+
+/** Search page: the text box border needs 3:1 contrast like other fields **/
+input.full-page-search {
+    border-color: var(--gray-550);
+}
+
+/** Older dates: Discourse fades them until they're unreadable **/
+.category-list-item.category :is(.coldmap-low, .coldmap-med, .coldmap-high) {
+    opacity: 1;
+}
+
+.search-random-quick-tip .tip-label {
+    color: var(--gray-700);
+    background-color: var(--surface-tint);
+}
+
+/** About, Guidelines and Terms tabs: wrap instead of running off small screens **/
+.body-page .nav-pills {
+    flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-btn, a.c-btn {
+        transition: none;
+    }
 }
 
 .c-ad, .c-welcome, .surety-footer {
@@ -336,7 +380,7 @@ a:focus-visible,
     background-color: var(--surety-charcoal-deep);
     border-top: 4px solid var(--surety-green);
     padding: 4rem 0 2.5rem;
-    font-size: 16px;
+    font-size: 1rem;
 
     /** Don't show on infinite scroll pages **/
     .no-footer & {
@@ -412,8 +456,9 @@ a:focus-visible,
         }
     }
 
-    h5 {
+    h2 {
         font-size: 1em;
+        line-height: 1.4;
         font-weight: $font-weight-semibold;
         margin-bottom: 0.75rem;
     }
@@ -489,14 +534,14 @@ a:focus-visible,
         background-color: var(--surety-green);
     }
 
-    h4 p {
-        margin-bottom: 0;
+    .c-welcome__intro p {
+        margin: 1em 0 0;
     }
 }
 
 /** Advertisements (the welcome banner shares these styles; c-ad is hidden by ad blockers) **/
 .c-ad, .c-welcome {
-    font-size: 16px;
+    font-size: 1rem;
     padding: 2.5rem;
     margin-bottom: 1rem;
     background-color: var(--surety-charcoal-deep);
@@ -589,7 +634,7 @@ a:focus-visible,
         font-weight: $font-weight-semibold;
     }
 
-    h4 {
+    h4, .c-welcome__intro {
         font-size: 1.125em;
         line-height: 1.6;
         font-weight: $font-weight-regular;

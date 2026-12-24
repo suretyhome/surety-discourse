@@ -3,7 +3,7 @@ import { get } from "@ember/helper";
 const currentYear = () => new Date().getFullYear();
 
 export default <template>
-  <div class="surety-footer">
+  <footer class="surety-footer">
     <div class="wrap">
       <div class="surety-footer__grid">
         <div class="logo">
@@ -13,7 +13,7 @@ export default <template>
           />
         </div>
         <div class="col">
-          <h5><a href="https://suretyhome.com">Surety Home</a></h5>
+          <h2><a href="https://suretyhome.com">Surety Home</a></h2>
           <ul>
             <li><a href="https://suretyhome.com/how-it-works">How It Works</a></li>
             <li><a href="https://suretyhome.com/plans">Plans</a></li>
@@ -24,7 +24,7 @@ export default <template>
         </div>
 
         <div class="col">
-          <h5><a href="https://surety.business">Surety Business</a></h5>
+          <h2><a href="https://surety.business">Surety Business</a></h2>
           <ul>
             <li><a href="https://surety.business/alarm">Security Alarm</a></li>
             <li><a href="https://surety.business/cameras">Cameras</a></li>
@@ -35,7 +35,7 @@ export default <template>
         </div>
 
         <div class="col">
-          <h5><a href="https://suretyhome.com/get-started">Get Started</a></h5>
+          <h2><a href="https://suretyhome.com/get-started">Get Started</a></h2>
           <ul>
             <li><a
                 href="https://suretyhome.com/existing-equipment/check-system-compatibility/"
@@ -122,5 +122,5 @@ export default <template>
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 </template>;
