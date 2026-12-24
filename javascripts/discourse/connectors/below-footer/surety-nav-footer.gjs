@@ -8,7 +8,7 @@ export default <template>
       <div class="surety-footer__grid">
         <div class="logo">
           <img
-            src={{get settings.theme_uploads "surety-logo-white-v3"}}
+            src={{get settings.theme_uploads "surety-logo-dark"}}
             alt="Surety"
           />
         </div>

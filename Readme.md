@@ -25,6 +25,9 @@ Matomo tracking comes from the separate [discourse-matomo-analytics](https://git
   - `c-ad` is hidden by ad blockers (EasyList `##.c-ad`); the banner is `c-welcome`.
 
   Avoid ad-like names such as `ad`, `banner` and `promo`.
+- **Take colors, type and shape from the Surety Design System.** `about.json` holds the base palette. The top of `common/common.scss` defines the design tokens and maps Discourse's own variables to them. Use those tokens instead of new color values. Two rules to remember:
+  - Surety Blue `#006bee` is for fills, and blue text and links use `#0056bf`. That's why the palette's `tertiary`, which Discourse uses mostly for text, is `#0056bf`.
+  - Surety Green `#5ce000` is only for accents such as lines and bars, and for ghost buttons (`c-btn--ghost`) on dark backgrounds. Never use it behind text or as text on a light background.
 - **Avoid deprecated Sass functions** such as `lighten()` and `map_get()`. Use plain variables and CSS functions, which also follow the active color scheme.
 
 ## Deploying

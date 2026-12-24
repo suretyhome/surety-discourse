@@ -1,20 +1,14 @@
-/** Variables **/
-$font-weight-light: 300;
-$font-weight-regular: 400;
-$font-weight-bold: 700;
-
-/** Global **/
-
-/** Elements **/
-
 /** Header **/
 .b-header {
     .header-dropdown-toggle .btn-flat .d-icon {
-        color: #fff;
+        color: var(--surety-charcoal);
     }
 }
 
-/** Footer **/
+// Keep the wide logo from touching the Log In button
+.d-header .title {
+    padding-right: 0.75rem;
+}
 
 /** Advertisements **/
 .c-ad, .c-welcome {

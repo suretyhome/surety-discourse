@@ -25,15 +25,15 @@ export default class SuretyMainBanner extends Component {
       <div class="c-welcome__body c-welcome--large__body">
         <p><strong>Helpful Links:</strong></p>
         <nav>
-          <a class="c-btn" href="/new-topic?category=support">Ask a Forum Question</a>
-          <a class="c-btn" href="/new-message?groupname=surety">Private Message Surety</a>
+          <a class="c-btn c-btn--ghost" href="/new-topic?category=support">Ask a Forum Question</a>
+          <a class="c-btn c-btn--ghost" href="/new-message?groupname=surety">Private Message Surety</a>
           {{#if this.currentUser}}
             <a
-              class="c-btn"
+              class="c-btn c-btn--ghost"
               href="/u/{{this.currentUser.username}}/messages"
             >My Private Messages</a>
           {{else}}
-            <a class="c-btn" href="/about">About this Site</a>
+            <a class="c-btn c-btn--ghost" href="/about">About this Site</a>
           {{/if}}
         </nav>
       </div>

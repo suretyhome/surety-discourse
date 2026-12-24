@@ -2,11 +2,11 @@
   "name": "Surety Support Forum",
   "about_url": "https://suretyhome.com",
   "authors": "Surety",
-  "theme_version": "1.15",
+  "theme_version": "1.16",
   "license_url": null,
   "assets": {
     "surety-flair-badge" : "assets/surety-flair-logo.png",
-    "surety-logo-white-v3" : "assets/surety-logo-white-v3.svg",
+    "surety-logo-dark" : "assets/surety-logo-dark.svg",
     "youtube" :  "assets/youtube.svg",
     "linkedin" : "assets/linkedin.svg",
     "x" : "assets/x.svg",
@@ -16,14 +16,14 @@
     "Primary Color Scheme": {
       "primary": "424448",
       "secondary": "ffffff",
-      "tertiary": "007db8",
-      "quaternary": "80bc00",
+      "tertiary": "0056bf",
+      "quaternary": "5ce000",
       "header_background": "ffffff",
-      "header_primary": "333333",
-      "highlight": "ffff4d",
-      "danger": "e45735",
-      "success": "009900",
-      "love": "fa6c8d"
+      "header_primary": "424448",
+      "highlight": "f5b301",
+      "danger": "cc2936",
+      "success": "2e9a1c",
+      "love": "ff585d"
     }
   }
 }

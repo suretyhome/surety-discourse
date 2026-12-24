@@ -1,35 +1,210 @@
 /** Variables **/
-$font-weight-light: 300;
 $font-weight-regular: 400;
-$font-weight-bold: 700;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
 
-$color-white: #fff;
-$color-dark-gray: #424448;
+$transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
-$border-radius: 8px;
-$transition: all 0.125s ease-out;
+/** Surety Design System tokens (names and values match its tokens.json) **/
+:root {
+    --surety-blue: #006bee; // fills and accents, never text
+    --surety-blue-hover: #0056bf;
+    --surety-blue-text: #0056bf; // links and blue text
+    --surety-blue-text-hover: #00449a;
+    --surety-green: #5ce000; // accents only, never behind text or as text on light
+    --surety-charcoal: #424448;
+    --surety-charcoal-deep: #212224;
+    --surety-white: #fff;
+    --surface-tint: #f4f7f9;
+    --gray-700: #54565a;
+    --gray-600: #6b6d71;
+    --gray-550: #8a8c90;
+    --gray-300: #d5d6d8;
+    --gray-200: #ececed;
+    --white-80: rgba(255, 255, 255, 0.8);
+    --white-20: rgba(255, 255, 255, 0.2);
+    --border-subtle: rgba(66, 68, 72, 0.1);
+    --radius-pill: 9999px;
+    --shadow-overlay: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/** Discourse variables, mapped to the tokens. The base palette is in about.json;
+    these replace shades Discourse derives from it that miss the design system:
+    pale blue tints, grays too light for text, and square corners.
+    Set on body too, because core's "modernize foundation theme" change sets some there. **/
+:root, body {
+    --font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    --heading-font-family: var(--font-family);
+    --heading-font-weight: 600;
+    --cooked-line-height: 1.75;
+
+    // Text grays
+    --primary-medium: var(--gray-600);
+    --primary-600: var(--gray-600);
+    --primary-700: var(--gray-600);
+    --primary-high: var(--gray-700);
+    --primary-800: var(--gray-700);
+    --primary-low-mid: var(--gray-600);
+    --primary-med-or-secondary-med: var(--gray-600);
+    --primary-med-or-secondary-high: var(--gray-600);
+    --primary-high-or-secondary-low: var(--gray-700);
+    --primary-low-mid-or-secondary-high: var(--gray-600);
+    --primary-low-mid-or-secondary-low: var(--gray-600);
+    --metadata-color: var(--gray-600);
+    --title-color--read: var(--gray-600);
+    --header_primary-low-mid: var(--gray-600);
+    --header_primary-medium: var(--gray-600);
+    --header_primary-high: var(--gray-600);
+
+    // Blues: the light gray wash replaces the pale tints
+    --tertiary-hover: var(--surety-blue-text-hover);
+    --tertiary-very-low: var(--surface-tint);
+    --tertiary-low: var(--surface-tint);
+    --tertiary-25: var(--surface-tint);
+    --tertiary-50: var(--surface-tint);
+    --tertiary-100: var(--surface-tint);
+    --tertiary-200: var(--surface-tint);
+    --tertiary-300: var(--gray-200);
+    --tertiary-400: var(--gray-300);
+    --tertiary-500: var(--gray-300);
+    --tertiary-600: var(--surety-blue);
+    --tertiary-700: var(--surety-blue);
+    --tertiary-800: var(--surety-blue-text);
+    --tertiary-900: var(--surety-blue-text);
+    --tertiary-medium: var(--surety-blue);
+    --tertiary-high: var(--surety-blue);
+    --tertiary-low-or-tertiary-high: var(--surface-tint);
+    --tertiary-med-or-tertiary: var(--surety-blue);
+    --topic-timeline-border-color: var(--gray-300);
+
+    // States and messages
+    --d-hover: var(--surface-tint);
+    --d-selected: var(--gray-200);
+    --d-selected-hover: var(--gray-300);
+    --highlight-bg: var(--surface-tint);
+    --highlight-low: var(--surface-tint);
+    --highlight-medium: var(--gray-200);
+    --highlight-low-or-medium: var(--surface-tint);
+    --danger-low: var(--surface-tint);
+    --success-low: var(--surface-tint);
+    --love-low: var(--surface-tint);
+
+    // Shape and elevation
+    --d-border-radius: 8px;
+    --d-border-radius-large: 12px;
+    --d-input-border-radius: 12px;
+    --d-button-border-radius: var(--radius-pill);
+    --content-border-color: var(--border-subtle);
+    --input-border-color: var(--gray-550);
+    --d-input-focused-color: var(--surety-blue);
+    --shadow-dropdown: var(--shadow-overlay);
+    --shadow-card: var(--shadow-overlay);
+    --shadow-modal: var(--shadow-overlay);
+
+    // The site header's Surety Green rule. A shadow, so the header's height doesn't change.
+    --shadow-header: 0 4px 0 0 var(--surety-green);
+
+    // Navigation tabs: charcoal text with a Surety Green bar
+    --d-nav-color: var(--gray-600);
+    --d-nav-color--hover: var(--surety-charcoal);
+    --d-nav-color--active: var(--surety-charcoal);
+    --d-nav-underline-height: 4px;
+    --d-nav-pill-border-radius: 0;
+
+    // Primary button: Surety Blue
+    --d-button-transition: #{$transition};
+    --d-button-primary-bg-color: var(--surety-blue);
+    --d-button-primary-bg-color--hover: var(--surety-blue-hover);
+
+    // Default button: ghost gray
+    --d-button-default-bg-color: var(--surety-white);
+    --d-button-default-bg-color--hover: var(--gray-200);
+    --d-button-default-text-color--hover: var(--surety-charcoal);
+    --d-button-default-icon-color--hover: var(--surety-charcoal);
+    --d-button-default-border: 1px solid var(--gray-550);
+    --d-button-default-border--hover: 1px solid var(--gray-550);
+
+    // Danger button: error red is never a fill behind text
+    --d-button-danger-bg-color: var(--surety-white);
+    --d-button-danger-bg-color--hover: var(--gray-200);
+    --d-button-danger-text-color: var(--danger);
+    --d-button-danger-text-color--hover: var(--surety-charcoal);
+    --d-button-danger-icon-color: var(--danger);
+    --d-button-danger-icon-color--hover: var(--danger);
+    --d-button-danger-border: 1px solid var(--danger);
+    --d-button-danger-border--hover: 1px solid var(--danger);
+
+    // Success button: success green is never a fill behind text either
+    --d-button-success-bg-color: var(--surety-blue);
+    --d-button-success-bg-color--hover: var(--surety-blue-hover);
+    --d-button-success-icon-color: var(--surety-white);
+    --d-button-success-icon-color--hover: var(--surety-white);
+}
 
 /** Global **/
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-family);
     font-weight: $font-weight-regular;
 }
 
+/** Keyboard focus: always visible, blue on light and white on dark **/
+a:focus-visible,
+.btn:focus-visible,
+.c-btn:focus-visible,
+.nav-pills > li > a:focus-visible {
+    outline: 2px solid var(--surety-focus-color, var(--surety-blue));
+    outline-offset: 2px;
+}
+
+.c-ad, .c-welcome, .surety-footer {
+    --surety-focus-color: var(--surety-white);
+}
+
 /** Elements **/
+.btn {
+    font-weight: $font-weight-medium;
+}
+
+.btn-primary {
+    font-weight: $font-weight-semibold;
+}
+
 .c-btn, a.c-btn {
-    display: block;
-    padding: 1.0em 1.75em;
-    color: $color-white;
-    background-color: $quaternary;
-    font-size: 1em;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0.75rem 2rem;
+    color: var(--surety-white);
+    background-color: var(--surety-blue);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-weight: $font-weight-semibold;
+    line-height: 1.2;
     text-align: center;
-    border-radius: $border-radius;
-    font-weight: $font-weight-bold;
+    text-decoration: none;
     transition: $transition;
 
     &:hover {
-        background-color: hsl(from var(--quaternary) h s calc(l + 4));
+        color: var(--surety-white);
+        background-color: var(--surety-blue-hover);
+    }
+}
+
+/** Green ghost button, for dark backgrounds only **/
+.c-btn.c-btn--ghost {
+    padding: calc(0.75rem - 1px) calc(2rem - 1px); // offsets the thicker outline
+    color: var(--surety-green);
+    background-color: transparent;
+    border: 2px solid var(--surety-green);
+
+    &:hover {
+        color: var(--surety-charcoal-deep);
+        background-color: var(--surety-white);
     }
 }
 
@@ -38,33 +213,114 @@ body {
     width: 2em;
     height: 2em;
     margin: 0.75em 0 0 0.5em;
-    color: $color-white;
+    color: var(--surety-white);
 
     img {
         display: block;
         width: 100%;
-        color: $color-white;
     }
+}
+
+/** Selected tab **/
+.nav-pills > li a.active,
+.nav-pills > li button.active {
+    font-weight: $font-weight-semibold;
+
+    &::after {
+        background: var(--surety-green);
+    }
+}
+
+.nav-pills > li a:not(.active):hover::after,
+.nav-pills > li button:not(.active):hover::after {
+    background: transparent;
+}
+
+/** Topic list: activity shown by weight, not by core's orange text **/
+.heatmap-high, .heatmap-med, .heatmap-low {
+    &, a, .d-icon, .d-button-label {
+        color: var(--surety-charcoal) !important;
+    }
+}
+
+.topic-list .heatmap-high {
+    font-weight: $font-weight-semibold;
+}
+
+/** Posts **/
+.cooked, .d-editor-preview {
+    :is(p, li, td, th) a:not(.mention, .mention-group, .hashtag-cooked, .lightbox, .anchor, .badge-category__wrapper) {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    mark {
+        font-weight: $font-weight-semibold;
+        color: var(--surety-charcoal);
+        background-color: var(--gray-200);
+    }
+}
+
+/** Solutions: success green on the icon only, words in charcoal **/
+.post-controls .extra-buttons {
+    .accepted-text .accepted-label, .accepted .d-button-label {
+        color: var(--surety-charcoal);
+    }
+}
+
+.accepted-answers.d-post-accordion {
+    --d-post-accordion-header-color: var(--surety-charcoal);
+    --d-post-accordion-header-background: var(--surface-tint);
+    --d-post-accordion-header-border-color: var(--border-subtle);
 }
 
 /** Header **/
 
+/** Notes: This Overrides the default styles in the Header Theme Component **/
 .b-header {
+    background-color: var(--surety-white);
+    border-bottom: 1px solid var(--border-subtle);
+
     .title {
         position: relative;
-        margin-left: 20px;
+        margin-left: 14px;
 
+        // Back chevron
         &:before {
-            font-size: 1.25em;
-            content: '\2190';
+            content: '';
             position: absolute;
-            right: 105%;
+            right: calc(100% + 4px);
             top: 50%;
-            transform: translateY(-55%);
-            color: #fff;
+            width: 7px;
+            height: 7px;
+            border: solid var(--gray-600);
+            border-width: 0 0 2px 2px;
+            transform: translateY(-50%) rotate(45deg);
         }
 
-        font-size: 0.5em;
+        a, a:visited {
+            color: var(--gray-600);
+
+            &:hover {
+                color: var(--surety-blue-text);
+            }
+        }
+    }
+
+    #brand-text-logo {
+        color: inherit;
+        font-size: 0.875rem;
+        font-weight: $font-weight-regular;
+    }
+
+    .nav-pills > li > a {
+        color: var(--surety-charcoal);
+        font-weight: $font-weight-medium;
+
+        &:hover {
+            color: var(--surety-blue-text);
+            background-color: transparent;
+        }
     }
 
     .contents .panel, nav.links {
@@ -74,21 +330,12 @@ body {
     }
 }
 
-
-/** Notes: This Overrides the default styles in the Header Theme Component **/
-.b-header {
-    background-color: $quaternary;
-
-    .links {
-        font-weight: $font-weight-bold;
-    }
-}
-
 /** Footer **/
 /** Not .c-footer: Discourse Chat styles that class as a sticky composer footer **/
 .surety-footer {
-    background-color: $color-dark-gray;
-    padding: 4rem 0 2rem;
+    background-color: var(--surety-charcoal-deep);
+    border-top: 4px solid var(--surety-green);
+    padding: 4rem 0 2.5rem;
     font-size: 16px;
 
     /** Don't show on infinite scroll pages **/
@@ -113,13 +360,21 @@ body {
         }
     }
 
+    .logo img {
+        display: block;
+        width: auto;
+        max-width: none;
+        height: 48px;
+    }
+
     .heel {
         display: flex;
         flex-wrap: wrap;
         column-gap: 2rem;
         justify-content: space-between;
         grid-column: span 4;
-        border-top: 1px solid #B8C0C6;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--white-20);
         font-size: 0.875em;
 
         @media (max-width: 700px) {
@@ -141,10 +396,10 @@ body {
 
         &__label {
             margin-top: 0.75em;
-            font-size: 0.875em;
+            font-size: 1em;
             line-height: 1;
             white-space: nowrap;
-            color: #B8C0C6;
+            color: var(--white-80);
         }
 
         &__icons {
@@ -159,32 +414,34 @@ body {
 
     h5 {
         font-size: 1em;
-        margin-bottom: 1.0em;
+        font-weight: $font-weight-semibold;
+        margin-bottom: 0.75rem;
     }
 
     ul {
+        list-style: none;
         padding: 0;
         margin: 0;
-        font-size: 1.0em;
+        font-size: 0.875em;
     }
 
-    li {
-        margin-bottom: 0.5em;
+    li a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
     }
 
-    a, p {
-        color: #B8C0C6;
+    a {
+        color: var(--surety-white);
+    }
+
+    p {
+        color: var(--white-80);
     }
 
     a:hover {
-        color: #fff;
         text-decoration: underline;
-    }
-
-
-    img {
-        display: block;
-        max-width: 150px;
+        text-underline-offset: 3px;
     }
 }
 
@@ -201,6 +458,15 @@ body {
 .about-description-content {
     margin-bottom: 40px;
 
+    p {
+        line-height: 1.75;
+    }
+
+    p a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
     h2 {
         scroll-margin-top: calc(var(--header-offset, 60px) + 1rem);
     }
@@ -209,8 +475,18 @@ body {
 /** Welcome Banner **/
 .c-welcome header {
     a {
-        color: $color-white;
+        color: var(--surety-white);
         text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    // Surety Green accent bar
+    &:before {
+        content: '';
+        width: 48px;
+        height: 4px;
+        margin-bottom: 1rem;
+        background-color: var(--surety-green);
     }
 
     h4 p {
@@ -221,11 +497,17 @@ body {
 /** Advertisements (the welcome banner shares these styles; c-ad is hidden by ad blockers) **/
 .c-ad, .c-welcome {
     font-size: 16px;
-    padding: 2rem;
+    padding: 2.5rem;
     margin-bottom: 1rem;
-    background-color: $tertiary;
-    color: $color-white;
+    background-color: var(--surety-charcoal-deep);
+    border-radius: 24px;
+    color: var(--surety-white);
     clear: both;
+
+    @media (max-width: 700px) {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
 
     &--large, &--banner {
         display: flex;
@@ -238,6 +520,12 @@ body {
     }
 
     &--large {
+        header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         &__body {
             text-align: center;
 
@@ -251,7 +539,11 @@ body {
         }
 
         nav a {
-            margin-bottom: 0.75em;
+            margin-bottom: 0.75rem;
+
+            &:last-of-type {
+                margin-bottom: 0;
+            }
         }
     }
 
@@ -283,24 +575,24 @@ body {
     }
 
     h2 {
-        font-size: 2.8125em;
-        line-height: 1.1;
-        font-weight: $font-weight-bold;
+        font-size: 2.25em;
+        line-height: 1.15;
+        font-weight: $font-weight-semibold;
 
         @media (max-width: 700px) {
-            font-size: 1.8em;
+            font-size: 1.5em;
         }
     }
 
     h3 {
         font-size: 1.25em;
-        font-weight: $font-weight-bold;
+        font-weight: $font-weight-semibold;
     }
 
     h4 {
-        font-size: 1.25em;
-        line-height: 1.5;
-        font-weight: $font-weight-light;
+        font-size: 1.125em;
+        line-height: 1.6;
+        font-weight: $font-weight-regular;
 
         @media (max-width: 700px) {
             font-size: 1em;
@@ -309,10 +601,16 @@ body {
 
     &--bp {
         max-width: 650px;
+        padding: 1.5rem;
+        border-radius: 16px;
+
+        .c-btn {
+            padding: 0.75rem 1rem;
+        }
 
         .c-ad-copy {
             min-height: 48px;
-            font-weight: bold;
+            font-weight: $font-weight-semibold;
         }
     }
 }
