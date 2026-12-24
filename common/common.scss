@@ -615,6 +615,20 @@ a:focus-visible,
     }
 }
 
+// Topic ads: blue with white buttons, unlike the charcoal welcome banner
+.c-ad {
+    background-color: var(--surety-blue);
+
+    .c-btn {
+        color: var(--surety-blue-text);
+        background-color: var(--surety-white);
+
+        &:hover {
+            color: var(--surety-blue-text-hover);
+        }
+    }
+}
+
 /** Surety Specific User Masking **/
 #user-card, .user-info {
     .username {
