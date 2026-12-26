@@ -151,7 +151,8 @@ body {
 
 /** Keyboard focus: always visible, blue on light and white on dark **/
 // !important because Discourse removes the outline on many of its own controls
-:is(a, button, summary, .btn, [tabindex='0']):focus-visible {
+// Not on dropdown search fields (.filter-input), which show a cursor inside an open menu
+:is(a, button, summary, .btn, [tabindex='0']:not(.filter-input)):focus-visible {
     outline: 2px solid var(--surety-focus-color, var(--surety-blue)) !important;
     outline-offset: 2px;
 }
